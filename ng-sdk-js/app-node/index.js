@@ -25,7 +25,8 @@ global.WebSocket = WebSocket;
 const fs = require('fs');
 // let buffer = fs.readFileSync("/home/mustafa/WORKDIR/NEXTGRAPH/patronversion4/nextgraph-rs/nextgraph/examples/wallet.ngw");
 
-let buffer = fs.readFileSync("/home/mustafa/Downloads/wallet-LQlOq03_O-mLhStjYHfXV52WPBatYRChRri4KnDZB4sA.ngw");
+// let buffer = fs.readFileSync("/home/mustafa/Downloads/wallet-LQlOq03_O-mLhStjYHfXV52WPBatYRChRri4KnDZB4sA.ngw");
+let buffer = fs.readFileSync("/home/mustafa/WORKDIR/NEXTGRAPH/patronversion4/nextgraph-rs/nextgraph/examples/wallet.ngw");
 
 ng.wallet_read_file(buffer).then(async (wallet)=>{
     console.log("start");
@@ -37,9 +38,9 @@ ng.wallet_read_file(buffer).then(async (wallet)=>{
         // let opened_wallet = await ng.wallet_open_with_mnemonic_words(wallet, [
         //     "whisper", "bleak", "leisure", "arrange", "enjoy", "donate", "top", "digital", "access", "vessel", "fork", "robust" ],
         //     [1, 2, 1, 2]);
-
+        
         let opened_wallet = await ng.wallet_open_with_mnemonic_words(wallet, [
-            "tilt", "soup", "pledge", "flat", "adult", "skirt", "blouse", "spot", "evoke", "truly", "oppose", "power" ],
+            "fly", "base", "input", "cement", "kitchen", "scissors", "seven", "balcony", "give", "pole", "ocean", "identify" ],
             [1, 2, 1, 2]);
 
         let user_id = opened_wallet.V0.personal_site;
@@ -47,6 +48,7 @@ ng.wallet_read_file(buffer).then(async (wallet)=>{
         let wallet_name = opened_wallet.V0.wallet_id;
 
         console.log("wallet_name=", wallet_name)
+        console.log("user_id_string=", user_id_string)
 
         let _client = await ng.wallet_import(wallet, opened_wallet, true)
 

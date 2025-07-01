@@ -2516,6 +2516,11 @@ pub async fn user_connect_with_device_info(
 
     // let server_key_m = PubKey(server_key_bytes);
     let server_key_m: PubKey = (server_key_str).try_into().unwrap();
+
+    
+    // let peer_id_str = "35UoGbMPVcaN1oIZIGF2Y2fQL_aameodW8WQnI4C0e0A";
+    // let peer_id_str_m: PubKey = (peer_id_str).try_into().unwrap();
+
     println!("38aserver_key_m: {:?}",server_key_m.to_hash_string());
     println!("38aserver_key_m.to_string(): {:?}",server_key_m.to_string());
 
@@ -2527,7 +2532,7 @@ pub async fn user_connect_with_device_info(
                                     arc_cnx.clone(),
                                     peer_key.clone(),
                                     peer_id,
-                                    server_key_m,
+                                    server_key,
                                     StartConfig::Client(ClientConfig {
                                         url: url.0.clone(),
                                         name: client_name.clone(),

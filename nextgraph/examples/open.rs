@@ -32,7 +32,7 @@ async fn main() -> std::io::Result<()> {
     }))
     .await;
 
-    let wallet_name = "mDr__lhRJWqnLj93ywwVS16kj8AuqSVf3H2goZUFSp8A".to_string();
+    let wallet_name = "zISP9F9KAQc3SjImKODG-VgYAGqPR_LW3aUW7zHAuasA".to_string();
 
     // as we have previously saved the wallet,
     // we can retrieve it, display the security phrase and image to the user, ask for the pazzle or mnemonic, and then open the wallet
@@ -43,11 +43,12 @@ async fn main() -> std::io::Result<()> {
     // now let's open the wallet, by providing the pazzle and PIN code
     let opened_wallet = wallet_open_with_pazzle(
         &wallet,
-        vec![64, 107, 81, 59, 126, 2, 36, 137, 18],
+        vec! [98, 35, 56, 133, 116, 89, 23, 74, 3],
         [1, 2, 1, 2],
     )?;
 
     let user_id = opened_wallet.personal_identity();
+    println!("user_id {}",user_id);
 
     // once the wallet is opened, we notify the LocalBroker that we have opened it.
     let _client = wallet_was_opened(opened_wallet).await?;

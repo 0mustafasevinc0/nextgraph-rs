@@ -48,7 +48,10 @@ async fn main() -> std::io::Result<()> {
 
     // the peer_id should come from somewhere else.
     // this is just given for the sake of an example
-    let peer_id_of_server_broker = PubKey::nil();
+    let peer_id_str = "35UoGbMPVcaN1oIZIGF2Y2fQL_aameodW8WQnI4C0e0A";
+    let peer_id_of_server_broker: PubKey = (peer_id_str).try_into().unwrap();
+    println!("peer_id_of_server_broker: {}",peer_id_of_server_broker);
+    // let peer_id_of_server_broker = PubKey::nil();
 
     // Create your wallet
     // this will take some time !
@@ -111,6 +114,7 @@ async fn main() -> std::io::Result<()> {
     // A session has been opened for you and you can directly use it without the need to call [wallet_was_opened] nor [session_start].
     let user_id = wallet_result.personal_identity();
     println!("giris");
+    println!("user_id {}",user_id);
     // if the user has internet access, they can now decide to connect to its Server Broker, in order to sync data
     let status = user_connect(&user_id).await?;
     println!("çıkış");
